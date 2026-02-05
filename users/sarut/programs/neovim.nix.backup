@@ -1,0 +1,67 @@
+{inputs, ...}: {
+  imports = [inputs.nvf.homeManagerModules.default];
+
+  programs.nvf = {
+    enable = true;
+
+    # Default configuration - minimal and clean
+    settings = {
+      vim = {
+        viAlias = true;
+        vimAlias = true;
+
+        # Basic options
+        options = {
+          clipboard = "unnamedplus"; # System clipboard
+          tabstop = 2;
+          shiftwidth = 2;
+          expandtab = true;
+          number = true;
+          relativenumber = true;
+        };
+        lsp = {
+          enable = true;
+          formatOnSave = true;
+          lspkind.enable = true; # Nice icons in completion menu
+        };
+        languages = {
+          enableFormat = true;
+          enableTreesitter = true;
+          python = {
+            enable = true;
+          };
+
+          nix = {
+            enable = true;
+          };
+        };
+        theme = {
+          enable = true;
+          name = "catppuccin";
+          style = "mocha";
+          transparent = false;
+        };
+        autocomplete = {
+          nvim-cmp = {
+            enable = true;
+            mappings = {
+              # Tab to select next item
+              next = "<Tab>";
+              previous = "<S-Tab>";
+              # Enter to confirm
+              confirm = "<CR>";
+              # Ctrl-Space to trigger completion
+              complete = "<C-Space>";
+            };
+            sources = {
+              nvim-cmp-buffer = "[Buffer]";
+              nvim-cmp-path = "[Path]";
+              nvim-cmp-lsp = "[LSP]";
+            };
+          };
+        };
+        snippets.luasnip.enable = true;
+      };
+    };
+  };
+}
